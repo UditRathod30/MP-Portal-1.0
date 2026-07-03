@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-contrast="normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP Citizen Portal 2.0 - One Platform. Every Service.</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 1. Accessibility Topbar -->
+    <div class="accessibility-bar" role="navigation" aria-label="Accessibility Controls">
+        <div class="container">
+            <div class="a11y-brand-text">
+                <i class="fas fa-landmark"></i> Government of Madhya Pradesh | मध्य प्रदेश सरकार
+            </div>
+            <div class="a11y-controls">
+                <a href="#" id="a11y-contrast" class="a11y-btn" title="High Contrast Mode"><i class="fas fa-eye"></i> High Contrast</a>
+                <span class="a11y-separator">|</span>
+                <a href="#" id="a11y-dec-font" class="a11y-btn" title="Decrease Text Size">A-</a>
+                <a href="#" id="a11y-reset-font" class="a11y-btn" title="Reset Text Size">A</a>
+                <a href="#" id="a11y-inc-font" class="a11y-btn" title="Increase Text Size">A+</a>
+                <span class="a11y-separator">|</span>
+                <button id="nav-lang-toggle" class="a11y-btn" style="background:none;" title="Switch Language">हिं</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Glassmorphism Header -->
+    <header class="navbar-header" role="banner">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <!-- Logo & Title -->
+            <div class="navbar-brand" onclick="window.location.hash = '#home'" tabindex="0">
+                <svg class="navbar-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#0F4C81"/>
+                    <path d="M50 15L80 35V65L50 85L20 65V35L50 15Z" fill="#FF9933"/>
+                    <circle cx="50" cy="50" r="22" fill="#138808"/>
+                    <circle cx="50" cy="50" r="10" fill="#FFFFFF"/>
+                    <path d="M50 40V60M40 50H60" stroke="#0F4C81" stroke-width="2"/>
+                </svg>
+                <span data-translate="brandName">MP Citizen Portal 2.0</span>
+            </div>
+
+            <!-- Central AI Search Bar -->
+            <div class="nav-search-container">
+                <input type="text" class="nav-search-bar" data-translate="searchPlaceholder" placeholder="Search services, certificates, schemes, departments..." aria-label="Search Government Services">
+                <div class="nav-search-icons">
+                    <i class="fas fa-microphone nav-voice-btn" id="nav-voice-trigger" title="Voice Search" role="button"></i>
+                    <i class="fas fa-search nav-search-btn" title="Search Button" role="button"></i>
+                </div>
+            </div>
+
+            <!-- Header Navigation Menu -->
+            <nav role="navigation" aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li><span class="nav-link-item active" data-target="#home" onclick="window.location.hash = '#home'" tabindex="0" data-translate="home">Home</span></li>
+                    <li><span class="nav-link-item" data-target="#services" onclick="window.location.hash = '#services'" tabindex="0" data-translate="services">Services</span></li>
+                    <li><span class="nav-link-item" data-target="#help" onclick="window.location.hash = '#help'" tabindex="0" data-translate="help">Help Center</span></li>
+                    <li><span class="nav-link-item" data-target="#feedback" onclick="window.location.hash = '#feedback'" tabindex="0" data-translate="feedback">Feedback</span></li>
+                    
+                    <!-- Dynamic Dashboard link (visible only when logged in) -->
+                    <li><span class="nav-link-item" id="nav-dash-link" data-target="#dashboard" onclick="window.location.hash = '#dashboard'" style="display:none;" tabindex="0" data-translate="dashboard">Dashboard</span></li>
+                </ul>
+            </nav>
+
+            <!-- Actions (Theme Toggle & Profile Menu) -->
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="nav-theme-toggle" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- Login Button -->
+                <a href="#login" class="btn-primary" id="nav-login-link" style="padding: 8px 20px; font-size:var(--fs-sm);" data-translate="login">Login</a>
+
+                <!-- Profile Dropdown (Logged In) -->
+                <div class="profile-avatar-container" id="profile-dropdown-wrapper" style="display:none;">
+                    <div id="profile-avatar-trigger" tabindex="0" aria-haspopup="true" aria-label="User Profile Dropdown">
+                        <img src="" id="nav-profile-img" class="profile-avatar" alt="User Avatar">
+                    </div>
+                    <!-- Dropdown Options -->
+                    <div class="profile-dropdown-menu" id="profile-dropdown-menu" role="menu">
+                        <div class="dropdown-menu-header">
+                            Secure Session Active
+                        </div>
+                        <div class="dropdown-menu-item" onclick="window.location.hash = '#dashboard'" role="menuitem">
+                            <i class="fas fa-columns"></i> Dashboard
+                        </div>
+                        <div class="dropdown-menu-item" onclick="window.location.hash = '#profile'" role="menuitem">
+                            <i class="fas fa-user-circle"></i> Profile
+                        </div>
+                        <div class="dropdown-menu-item" onclick="window.location.hash = '#settings'" role="menuitem">
+                            <i class="fas fa-cog"></i> Settings
+                        </div>
+                        <div class="dropdown-menu-item" style="color: #ef4444;" onclick="logoutUser()" role="menuitem">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Dynamic Page View Containers -->
+    <main id="main-view-container" role="main">
+
+        <!-- VIEW A: LANDING PAGE / HOMEPAGE -->
+        <div id="view-home" class="page-view active">
+            <!-- Fullscreen Hero section with cinematic elements -->
+            <section class="hero-wrapper">
+                <div class="hero-cinematic-bg">
+                    <!-- Gradient Orbs -->
+                    <div class="bg-gradient-orb orb-1"></div>
+                    <div class="bg-gradient-orb orb-2"></div>
+                    <div class="bg-gradient-orb orb-3"></div>
+
+                    <!-- Cloud vector animations -->
+                    <div class="cloud-svg-container">
+                        <svg class="cloud-item cloud-1" viewBox="0 0 100 100" width="120" height="120">
+                            <path d="M20,50 Q25,35 40,40 Q55,25 70,40 Q85,45 80,60 H20 Z"/>
+                        </svg>
+                        <svg class="cloud-item cloud-2" viewBox="0 0 100 100" width="180" height="180">
+                            <path d="M15,60 Q20,40 35,45 Q55,25 75,45 Q90,50 85,70 H15 Z"/>
+                        </svg>
+                        <svg class="cloud-item cloud-3" viewBox="0 0 100 100" width="90" height="90">
+                            <path d="M20,50 Q25,35 40,40 Q55,25 70,40 Q85,45 80,60 H20 Z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Flying Birds vector animations -->
+                    <div class="birds-svg-container">
+                        <div class="bird-flock">
+                            <svg class="bird-svg" viewBox="0 0 50 50">
+                                <path class="bird-path" d="M10,25 Q25,10 40,25 Q25,30 10,25 Z"/>
+                            </svg>
+                            <svg class="bird-svg" viewBox="0 0 50 50" style="margin-top:20px;">
+                                <path class="bird-path" d="M10,25 Q25,10 40,25 Q25,30 10,25 Z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Floating light particles -->
+                    <div class="particle-container">
+                        <div class="particle" style="left:10%; animation-delay: 0s;"></div>
+                        <div class="particle" style="left:30%; animation-delay: 4s;"></div>
+                        <div class="particle" style="left:55%; animation-delay: 2s;"></div>
+                        <div class="particle" style="left:75%; animation-delay: 6s;"></div>
+                        <div class="particle" style="left:90%; animation-delay: 1s;"></div>
+                    </div>
+
+                    <!-- Silhouette of Sanchi Stupa and Tigers -->
+                    <svg class="hero-silhouette" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,200 L1440,200 L1440,150 Q1300,120 1200,160 Q1050,180 900,150 Q750,120 600,170 Q450,190 300,150 Q150,110 0,160 Z" />
+                        <!-- Sanchi Stupa Dome Silhouette Center -->
+                        <path d="M660,165 C660,110 780,110 780,165 Z" />
+                        <rect x="715" y="105" width="10" height="15" />
+                        <line x1="700" y1="105" x2="740" y2="105" stroke-width="3" />
+                    </svg>
+                </div>
+
+                <div class="hero-container">
+                    <div class="hero-badge">Digital India Initiative</div>
+                    <h1 class="hero-title">MP Citizen Portal 2.0</h1>
+                    <p class="hero-subtitle" data-translate="heroTagline">One Platform. Every Government Service. For Every Citizen.</p>
+
+                    <!-- Large AI-powered Search Widget -->
+                    <div class="hero-search-wrapper">
+                        <div class="hero-search-container">
+                            <input type="text" class="hero-search-input" data-translate="searchPlaceholder" placeholder="Search services, certificates, schemes, departments..." aria-label="Search Portal Database">
+                            <div class="hero-search-actions">
+                                <button class="hero-voice-btn" title="Voice Input" id="hero-voice-trigger"><i class="fas fa-microphone"></i></button>
+                                <button class="hero-search-btn" onclick="window.location.hash = '#services'"><i class="fas fa-search"></i> <span data-translate="trackBtn">Search</span></button>
+                            </div>
+                        </div>
+                        <div class="search-suggestion-tags">
+                            <span>Suggestions:</span>
+                            <span class="suggestion-tag" onclick="window.location.hash = '#services'">Driving License</span>
+                            <span class="suggestion-tag" onclick="window.location.hash = '#services'">Birth Certificate</span>
+                            <span class="suggestion-tag" onclick="window.location.hash = '#services'">Scholarship</span>
+                            <span class="suggestion-tag" onclick="window.location.hash = '#services'">Land Record (Khasra)</span>
+                        </div>
+                    </div>
+
+                    <!-- Scroll indicator -->
+                    <div class="animated-scroll-indicator">
+                        <span>Explore Portal</span>
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Layout Grid -->
+            <div class="container">
+                <div class="homepage-main-grid">
+                    <!-- Left: Service Directories -->
+                    <div class="homepage-left-col">
+                        
+                        <!-- Quick Services Actions -->
+                        <section aria-labelledby="quick-services-title">
+                            <h2 class="section-title" id="quick-services-title" data-translate="quickServicesTitle">Quick Government Action Hub</h2>
+                            <div class="services-card-grid">
+                                <div class="glass-panel service-icon-card" onclick="window.location.hash = '#services'">
+                                    <div class="icon-box"><i class="fas fa-id-card"></i></div>
+                                    <h3 class="service-title">Certificates</h3>
+                                    <p class="service-desc">Apply for Domicile, Income, Caste, Birth & Death certificates.</p>
+                                </div>
+                                <div class="glass-panel service-icon-card" onclick="window.location.hash = '#services'">
+                                    <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                                    <h3 class="service-title">Education</h3>
+                                    <p class="service-desc">Scholarships, counseling, exam portals, and school lockers.</p>
+                                </div>
+                                <div class="glass-panel service-icon-card" onclick="window.location.hash = '#services'">
+                                    <div class="icon-box"><i class="fas fa-seedling"></i></div>
+                                    <h3 class="service-title">Agriculture</h3>
+                                    <p class="service-desc">PM Kisan registration, soil health cards, Mandi rates.</p>
+                                </div>
+                                <div class="glass-panel service-icon-card" onclick="window.location.hash = '#services'">
+                                    <div class="icon-box"><i class="fas fa-car"></i></div>
+                                    <h3 class="service-title">Transport</h3>
+                                    <p class="service-desc">Driving license renewal, RC transfer, vehicle tax payment.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Featured Schemes & Yojanas -->
+                        <section aria-labelledby="schemes-title">
+                            <h2 class="section-title" id="schemes-title" data-translate="governmentSchemesTitle">Government Yojanas / Schemes</h2>
+                            <div class="featured-schemes-wrapper">
+                                <div class="glass-panel scheme-card">
+                                    <span class="scheme-tag">Women Empowerment</span>
+                                    <div>
+                                        <h3 class="scheme-heading">CM Ladli Behna Yojana</h3>
+                                        <p class="scheme-info">Financial assistance of ₹1,250 per month to eligible married women of Madhya Pradesh to improve their health, nutrition, and financial independence.</p>
+                                    </div>
+                                    <div class="scheme-footer">
+                                        <span style="font-size:var(--fs-xs); color:var(--text-muted);"><i class="fas fa-users"></i> 1.25 Crore Beneficiaries</span>
+                                        <a href="#services" class="btn-primary">Learn More & Apply <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+
+                                <div class="glass-panel scheme-card">
+                                    <span class="scheme-tag">Agriculture Welfare</span>
+                                    <div>
+                                        <h3 class="scheme-heading">MP Mukhyamantri Kisan Kalyan Yojana</h3>
+                                        <p class="scheme-info">Direct Benefit Transfer (DBT) cash incentive of ₹6,000 annually in addition to the Central PM-Kisan scheme for sustainable farming practices.</p>
+                                    </div>
+                                    <div class="scheme-footer">
+                                        <span style="font-size:var(--fs-xs); color:var(--text-muted);"><i class="fas fa-users"></i> 80 Lakh Farmers</span>
+                                        <a href="#services" class="btn-primary">Learn More & Apply <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column: Sidebar (Tracker, Alerts, Stats) -->
+                    <aside class="homepage-sidebar" aria-label="Sidebar Widgets">
+                        <!-- Application status tracker -->
+                        <div class="glass-panel sidebar-widget">
+                            <h3 style="font-size:18px; font-weight:700;" data-translate="trackTitle">Track Application Status</h3>
+                            <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;" data-translate="trackInputLabel">Enter Application Reference Number</p>
+                            <div class="tracker-input-group">
+                                <input type="text" id="input-track-id" class="tracker-input" data-translate="trackPlaceholder" placeholder="e.g., MP-834927" aria-label="Application ID">
+                                <button id="btn-track-submit" class="btn-secondary" data-translate="trackBtn">Track</button>
+                            </div>
+                            <!-- Mock tracker outputs -->
+                            <div id="application-track-results">
+                                <p style="font-size: 11px; color: var(--text-muted); text-align: center;">Try testing mock IDs: <strong>MP-10101</strong>, <strong>MP-20202</strong></p>
+                            </div>
+                        </div>
+
+                        <!-- Live Notifications -->
+                        <div class="glass-panel sidebar-widget">
+                            <h3 style="font-size:18px; font-weight:700;" data-translate="latestNotificationsTitle">Latest Notifications</h3>
+                            <div class="notification-list" style="margin-top:16px;">
+                                <div class="notification-item">
+                                    <i class="fas fa-bullhorn noti-icon"></i>
+                                    <div class="noti-content">
+                                        Last date for Higher Education scholarship registration extended to July 31, 2026.
+                                        <div class="noti-time">10 minutes ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <i class="fas fa-exclamation-circle noti-icon"></i>
+                                    <div class="noti-content">
+                                        Planned system maintenance on Samagra Portal on Sunday from 02:00 AM to 06:00 AM.
+                                        <div class="noti-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <i class="fas fa-check-circle noti-icon"></i>
+                                    <div class="noti-content">
+                                        CM Kisan Kalyan Yojana 1st installment disbursed directly into accounts via DBT.
+                                        <div class="noti-time">Yesterday</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Statistics counter -->
+                        <div class="glass-panel sidebar-widget">
+                            <h3 style="font-size:18px; font-weight:700;" data-translate="citizenStatisticsTitle">Madhya Pradesh at a Glance</h3>
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-num" data-target="150" data-suffix="+">0</div>
+                                    <div class="stat-lbl">Services Online</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num" data-target="25" data-suffix="M+">0</div>
+                                    <div class="stat-lbl">Active Users</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num" data-target="98" data-suffix="%">0</div>
+                                    <div class="stat-lbl">Resolution Rate</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-num" data-target="5" data-suffix="B+">0</div>
+                                    <div class="stat-lbl">DBT Disbursed (₹)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW B: DYNAMIC LOGIN PAGE -->
+        <div id="view-login" class="page-view">
+            <div class="auth-wrapper">
+                <div class="auth-bg"></div>
+                <div class="glass-panel auth-card">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Secure Portal Login</h2>
+                        <p class="auth-subtitle">Access your personalized citizen dashboard securely.</p>
+                    </div>
+
+                    <!-- OTP / Credentials Selector tabs -->
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 24px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+                        <button class="a11y-btn" style="color:var(--primary); font-weight:600; border-bottom:2px solid var(--primary); border-radius:0; padding:6px 12px;" onclick="showToast('OTP verification active. Use mock emails.', 'info')">Mobile + OTP</button>
+                        <button class="a11y-btn" style="color:var(--text-muted); font-weight:500; border-radius:0;" onclick="showToast('Credentials active. Login using mock database accounts.', 'info')">Password Login</button>
+                    </div>
+
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label class="form-label" for="login-email">Username or email</label>
+                            <input type="email" id="login-email" class="form-input" placeholder="e.g. student@mp.gov.in" required>
+                            <span style="font-size:10px; color:var(--text-muted);">Mock Accounts: student@mp.gov.in, farmer@mp.gov.in, women@mp.gov.in, admin@mp.gov.in</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="login-password">Password / OTP PIN</label>
+                            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-row">
+                            <label class="remember-me-checkbox">
+                                <input type="checkbox"> Remember session
+                            </label>
+                            <a href="#help" style="font-weight:500;">Forgot credentials?</a>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Verify & Sign In <i class="fas fa-sign-in-alt"></i></button>
+                    </form>
+
+                    <div class="auth-divider">OR</div>
+
+                    <!-- Single Sign-On Identity Broker Integration Mock -->
+                    <button class="social-login-btn" id="google-login-mock">
+                        <svg width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+                            <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.683 5.482 18 9 18z" fill="#34A853"/>
+                            <path d="M3.964 10.712c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.96H.957C.347 6.173 0 7.55 0 9s.347 2.827.957 4.04l3.007-2.328z" fill="#FBBC05"/>
+                            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.896 11.426 0 9 0 5.482 0 2.438 2.317.957 5.28l3.007 2.332c.708-2.127 2.692-3.711 5.036-3.711z" fill="#EA4335"/>
+                        </svg>
+                        Sign in with Google identity
+                    </button>
+
+                    <div style="text-align:center; margin-top:24px; font-size:var(--fs-xs);">
+                        New citizen user? <a href="#register" style="font-weight:600;">Create Secure Account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW C: REGISTER PAGE -->
+        <div id="view-register" class="page-view">
+            <div class="auth-wrapper">
+                <div class="auth-bg"></div>
+                <div class="glass-panel auth-card">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Register Secure Profile</h2>
+                        <p class="auth-subtitle">Verify Identity with Aadhaar / Samagra to register.</p>
+                    </div>
+
+                    <form id="register-form-element">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-name">Full Name (As in Aadhaar)</label>
+                            <input type="text" id="reg-name" class="form-input" placeholder="Rahul Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-email">Secure Email Address</label>
+                            <input type="email" id="reg-email" class="form-input" placeholder="rahul@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-role">Preferred Citizen Profile Dashboard Theme</label>
+                            <select id="reg-role" class="form-input" style="height:48px;" aria-label="Select User Role">
+                                <option value="citizen">General Citizen Portal</option>
+                                <option value="student">Student Portal (Education theme)</option>
+                                <option value="farmer">Farmer Portal (Agriculture theme)</option>
+                                <option value="women">Empowered Women Portal (Ladli Behna theme)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-aadhaar">Aadhaar Reference (Virtual ID)</label>
+                            <input type="text" id="reg-aadhaar" class="form-input" placeholder="xxxx-xxxx-xxxx" required>
+                        </div>
+                        <div class="form-row" style="justify-content:flex-start; gap:8px;">
+                            <input type="checkbox" required id="reg-consent">
+                            <label for="reg-consent" style="color:var(--text-secondary);">I authorize state e-governance details verification.</label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Submit Registration Details <i class="fas fa-user-plus"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW D: DYNAMIC CITIZEN DASHBOARD -->
+        <div id="view-dashboard-citizen" class="page-view">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <!-- Sidebar menu -->
+                    <aside class="glass-panel dash-sidebar" aria-label="Citizen Sidebar">
+                        <div class="user-profile-header">
+                            <img src="" id="citizen-avatar" class="user-profile-pic" alt="User Image">
+                            <h3 class="user-profile-name dash-welcome-text">Citizen Profile</h3>
+                            <span class="user-profile-role" id="profile-role-disp">CITIZEN</span>
+                        </div>
+                        <ul class="dash-nav-links">
+                            <li><button class="dash-nav-btn active"><i class="fas fa-th-large"></i> Overview</button></li>
+                            <li><button class="dash-nav-btn" onclick="window.location.hash = '#services'"><i class="fas fa-folder-open"></i> Applied Services</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Loading digital locker vaults...', 'info')"><i class="fas fa-key"></i> DigiLocker Documents</button></li>
+                            <li><button class="dash-nav-btn" onclick="window.location.hash = '#settings'"><i class="fas fa-user-cog"></i> Profile settings</button></li>
+                            <li><button class="dash-nav-btn" onclick="logoutUser()" style="color:#ef4444;"><i class="fas fa-sign-out-alt"></i> Secure Logout</button></li>
+                        </ul>
+                    </aside>
+
+                    <!-- Main panel -->
+                    <div class="dash-main-content">
+                        <div class="student-theme-banner" style="background: linear-gradient(135deg, #0F4C81 0%, #1e3a5f 100%);">
+                            <h2 class="dash-welcome-text">Welcome back, Citizen!</h2>
+                            <p>Access and download certificates, submit new yojanas applications, and track verification statuses securely.</p>
+                            <div style="margin-top:16px;">
+                                <span>Switch dashboard theme:</span>
+                                <button class="btn-primary" style="background:#3b82f6; padding: 4px 10px; font-size:11px;" onclick="changeRole('student')">Student Mode</button>
+                                <button class="btn-primary" style="background:#10b981; padding: 4px 10px; font-size:11px;" onclick="changeRole('farmer')">Farmer Mode</button>
+                                <button class="btn-primary" style="background:#ec4899; padding: 4px 10px; font-size:11px;" onclick="changeRole('women')">Women Mode</button>
+                            </div>
+                        </div>
+
+                        <!-- Metrics row -->
+                        <div class="metrics-row">
+                            <div class="glass-panel metric-card">
+                                <div class="metric-icon-box" style="background:rgba(15,76,129,0.1); color:#0F4C81;"><i class="fas fa-file-invoice"></i></div>
+                                <div class="metric-num">3</div>
+                                <div class="metric-label">Applications Submitted</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-icon-box" style="background:rgba(22,163,74,0.1); color:#16a34a;"><i class="fas fa-check-circle"></i></div>
+                                <div class="metric-num">2</div>
+                                <div class="metric-label">Approved & Disbursed</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-icon-box" style="background:rgba(255,153,51,0.1); color:#ff9933;"><i class="fas fa-hourglass-half"></i></div>
+                                <div class="metric-num">1</div>
+                                <div class="metric-label">Pending Verification</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activities & Application Tracking Integration -->
+                        <div class="glass-panel" style="padding: 24px;">
+                            <h3 style="font-size:18px; font-weight:700; margin-bottom:16px;">Registered Document Vault</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Document Reference</th>
+                                            <th>Issuer Department</th>
+                                            <th>Date Generated</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>MP-DOM-2026</strong></td>
+                                            <td>Revenue Department (राजस्व विभाग)</td>
+                                            <td>2026-06-28</td>
+                                            <td><span class="badge-status badge-approved">VERIFIED</span></td>
+                                            <td><button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="showToast('Downloading verified PDF...', 'success')">Download <i class="fas fa-download"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>MP-INC-2026</strong></td>
+                                            <td>Tehsildar Office</td>
+                                            <td>Pending verification</td>
+                                            <td><span class="badge-status badge-pending">PENDING</span></td>
+                                            <td><button class="btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="window.location.hash = '#home'">Track Process</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW E: STUDENT DASHBOARD -->
+        <div id="view-dashboard-student" class="page-view">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <aside class="glass-panel dash-sidebar">
+                        <div class="user-profile-header">
+                            <div style="width:80px; height:80px; border-radius:50%; background:#0F4C81; color:#fff; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 12px;"><i class="fas fa-graduation-cap"></i></div>
+                            <h3 class="dash-welcome-text">Student Profile</h3>
+                            <span class="user-profile-role" style="background:rgba(59,130,246,0.1); color:#3b82f6;">STUDENT</span>
+                        </div>
+                        <ul class="dash-nav-links">
+                            <li><button class="dash-nav-btn active"><i class="fas fa-university"></i> Academics</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Redirecting to MPTAAS application gateway...', 'info')"><i class="fas fa-award"></i> MPTAAS Portal</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Redirecting to MPDTE engineering admissions...', 'info')"><i class="fas fa-laptop-code"></i> MPDTE Admissions</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Opening DigiLocker student credentials vault...', 'info')"><i class="fas fa-folder-open"></i> Student Locker</button></li>
+                            <li><button class="dash-nav-btn" onclick="logoutUser()" style="color:#ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                        </ul>
+                    </aside>
+
+                    <div class="dash-main-content">
+                        <div class="student-theme-banner">
+                            <h2 class="dash-welcome-text">Digital Education Gateway</h2>
+                            <p>Apply for post-metric scholarships, register for counselling (MPDTE), or access digital marksheets directly.</p>
+                        </div>
+
+                        <div class="metrics-row">
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">₹24,000</div>
+                                <div class="metric-label">Eligible Scholarship</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">Verified</div>
+                                <div class="metric-label">KYC Verification Status</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">3</div>
+                                <div class="metric-label">Digital Certificates</div>
+                            </div>
+                        </div>
+
+                        <!-- Scholarship Form Checklist card -->
+                        <div class="glass-panel" style="padding: 24px;">
+                            <h3 style="font-size: 18px; margin-bottom: 16px;">Active Scholarship Checklists</h3>
+                            <div class="notification-item">
+                                <i class="fas fa-circle-notch" style="color:var(--secondary);"></i>
+                                <div class="noti-content">
+                                    <strong>MPTAAS (ST/SC/OBC Post Metric) Scheme:</strong> Applications open for Batch 2026-27.
+                                    <button class="btn-primary" style="padding:4px 10px; font-size:11px; margin-top:8px; display:block;" onclick="showToast('Launching MPTAAS application form dialog...', 'info')">Start Application</button>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="fas fa-circle-notch" style="color:var(--secondary);"></i>
+                                <div class="noti-content">
+                                    <strong>Medhavi Chhatra Yojana (Merit Scholarship):</strong> Require 85%+ in Higher Secondary exams.
+                                    <button class="btn-primary" style="padding:4px 10px; font-size:11px; margin-top:8px; display:block;" onclick="showToast('Verifying qualifying school boards eligibility...', 'info')">Check Eligibility</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW F: FARMER DASHBOARD -->
+        <div id="view-dashboard-farmer" class="page-view">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <aside class="glass-panel dash-sidebar">
+                        <div class="user-profile-header">
+                            <div style="width:80px; height:80px; border-radius:50%; background:#1b4d3e; color:#fff; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 12px;"><i class="fas fa-seedling"></i></div>
+                            <h3 class="dash-welcome-text">कृषक प्रोफ़ाइल</h3>
+                            <span class="user-profile-role" style="background:rgba(16,185,129,0.1); color:#10b981;">FARMER</span>
+                        </div>
+                        <ul class="dash-nav-links">
+                            <li><button class="dash-nav-btn active"><i class="fas fa-tractor"></i> खेतीबाड़ी योजनाएं</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Loading Soil Health Card database...', 'info')"><i class="fas fa-clipboard-list"></i> सॉइल हेल्थ कार्ड</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Directing to PM Kisan registry...', 'info')"><i class="fas fa-hand-holding-usd"></i> PM किसान स्टेटस</button></li>
+                            <li><button class="dash-nav-btn" onclick="logoutUser()" style="color:#ef4444;"><i class="fas fa-sign-out-alt"></i> लॉगआउट</button></li>
+                        </ul>
+                    </aside>
+
+                    <div class="dash-main-content">
+                        <div class="farmer-theme-banner">
+                            <h2 class="dash-welcome-text">कृषक डिजिटल सहायता पोर्टल</h2>
+                            <p>मौसम पूर्वानुमान, मंडी भाव (कृषि मंडी उपज), सरकारी खाद बीज सब्सिडी और भूमि रिकॉर्ड (खसरा) की जानकारी यहाँ प्राप्त करें।</p>
+                            
+                            <!-- Simple Weather Widget Simulator -->
+                            <div class="weather-widget-box">
+                                <i class="fas fa-cloud-sun" style="font-size:36px; color:#f59e0b;"></i>
+                                <div>
+                                    <div style="font-size:24px; font-weight:700;">32°C | भोपाल</div>
+                                    <div style="font-size:12px; color:rgba(255,255,255,0.8);">Partly Cloudy - Rainfall expected tomorrow</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="homepage-main-grid" style="margin-top:0; padding:0;">
+                            <!-- Farmer news / Mandi Rates -->
+                            <div class="glass-panel" style="padding:24px;">
+                                <h3 style="font-size:18px; margin-bottom:16px;">लाइव मंडी भाव (Bhopal Mandi)</h3>
+                                <div id="mandi-rates-list">
+                                    <!-- Populated dynamically via app.js -->
+                                </div>
+                            </div>
+                            
+                            <!-- Soil status card -->
+                            <div class="glass-panel" style="padding:24px;">
+                                <h3 style="font-size:18px; margin-bottom:16px;">PM Kisan Status</h3>
+                                <p style="font-size:13px; color:var(--text-secondary);">Your registration is verified. The next installment of ₹2,000 will be credited directly to linked bank account in August 2026.</p>
+                                <span class="badge-status badge-approved" style="display:inline-block; margin-top:12px;">ACTIVE / ACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW G: WOMEN DASHBOARD -->
+        <div id="view-dashboard-women" class="page-view">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <aside class="glass-panel dash-sidebar">
+                        <div class="user-profile-header">
+                            <div style="width:80px; height:80px; border-radius:50%; background:#831843; color:#fff; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 12px;"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h3 class="dash-welcome-text">महिला सशक्तिकरण</h3>
+                            <span class="user-profile-role" style="background:rgba(236,72,153,0.1); color:#ec4899;">WOMEN PROFILE</span>
+                        </div>
+                        <ul class="dash-nav-links">
+                            <li><button class="dash-nav-btn active"><i class="fas fa-female"></i> Ladli Behna Yojana</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Loading Self Help Group (SHG) registry...', 'info')"><i class="fas fa-hands-helping"></i> Self Help Groups</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Loading safety hotlines registry...', 'error')"><i class="fas fa-phone-alt"></i> Safety Hotlines</button></li>
+                            <li><button class="dash-nav-btn" onclick="logoutUser()" style="color:#ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                        </ul>
+                    </aside>
+
+                    <div class="dash-main-content">
+                        <div class="women-theme-banner">
+                            <h2 class="dash-welcome-text">Empowered Women Dashboard</h2>
+                            <p>Manage registrations for the Ladli Behna scheme, coordinate with Self-Help Groups (SHGs), or apply for micro-financing loans.</p>
+                        </div>
+
+                        <div class="metrics-row">
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">₹1,250</div>
+                                <div class="metric-label">Monthly Disbursement Status</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">Linked</div>
+                                <div class="metric-label">DBT Bank Status</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num">SHG-102</div>
+                                <div class="metric-label">Self Help Group ID</div>
+                            </div>
+                        </div>
+
+                        <!-- Safe workspace guidelines & programs -->
+                        <div class="glass-panel" style="padding: 24px;">
+                            <h3 style="font-size: 18px; margin-bottom: 16px;">Udyami Behna (Micro Loans Scheme)</h3>
+                            <p style="font-size: 13px; color:var(--text-secondary); margin-bottom: 12px;">Under the Madhya Pradesh rural livelihoods program, women micro-entrepreneurs can apply for interest-free loans of up to ₹50,000 for starting handlooms, sewing work, or food cottage units.</p>
+                            <button class="btn-primary" style="background:#831843;" onclick="showToast('Launching loan application wizard...', 'success')">Apply for Udyami Behna Loan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW H: PROFESSIONAL ADMIN DASHBOARD -->
+        <div id="view-dashboard-admin" class="page-view">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <aside class="glass-panel dash-sidebar">
+                        <div class="user-profile-header">
+                            <div style="width:80px; height:80px; border-radius:50%; background:#1e293b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 12px;"><i class="fas fa-user-shield"></i></div>
+                            <h3 class="dash-welcome-text">Admin Panel</h3>
+                            <span class="user-profile-role" style="background:#334155; color:#cbd5e1;">ADMIN</span>
+                        </div>
+                        <ul class="dash-nav-links">
+                            <li><button class="dash-nav-btn active"><i class="fas fa-chart-line"></i> Analytics Overview</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Loading system configurations...', 'info')"><i class="fas fa-sliders-h"></i> System Controls</button></li>
+                            <li><button class="dash-nav-btn" onclick="showToast('Exporting data sheets...', 'info')"><i class="fas fa-file-download"></i> System logs export</button></li>
+                            <li><button class="dash-nav-btn" onclick="logoutUser()" style="color:#ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                        </ul>
+                    </aside>
+
+                    <div class="dash-main-content">
+                        <!-- Stats block -->
+                        <div class="metrics-row">
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num" style="color:var(--primary);">8,432</div>
+                                <div class="metric-label">Total Submissions Today</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num" style="color:#16a34a;">96.5%</div>
+                                <div class="metric-label">API SLA Status</div>
+                            </div>
+                            <div class="glass-panel metric-card">
+                                <div class="metric-num" style="color:#eab308;">124</div>
+                                <div class="metric-label">Pending Escalations</div>
+                            </div>
+                        </div>
+
+                        <!-- Graphical Custom Analytics Rendering -->
+                        <div class="admin-charts-grid">
+                            <div class="glass-panel chart-box">
+                                <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">Application Submission Monthly Trend</h3>
+                                <div class="custom-bar-chart" id="admin-applications-chart">
+                                    <!-- Rendered dynamically in app.js -->
+                                </div>
+                            </div>
+                            <div class="glass-panel chart-box" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                                <h3 style="font-size:16px; font-weight:700; margin-bottom:12px;">Active Service Health Monitoring</h3>
+                                <div style="font-size:36px; color:#10b981; margin:16px 0;"><i class="fas fa-heartbeat"></i> 100% ONLINE</div>
+                                <p style="font-size:12px; color:var(--text-muted);">Samagra, MP Online, & e-District APIs responding in average 180ms.</p>
+                            </div>
+                        </div>
+
+                        <!-- Approvals panel -->
+                        <div class="glass-panel" style="padding:24px;">
+                            <h3 style="font-size:18px; margin-bottom:16px;">Approve Citizen Applications</h3>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Application ID</th>
+                                            <th>Citizen Name</th>
+                                            <th>Service Request</th>
+                                            <th>Submission Date</th>
+                                            <th>Verification Status</th>
+                                            <th>Action Controls</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-pending-approvals">
+                                        <!-- Loaded dynamically via app.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW I: SERVICES DIRECTORY -->
+        <div id="view-services" class="page-view">
+            <div class="container">
+                <h2 class="section-title">Central Services Directory</h2>
+                <p style="color:var(--text-secondary); margin-bottom:32px;">Madhya Pradesh Unified Service Gateways. Direct single-click routing to portal systems.</p>
+                
+                <div class="services-card-grid">
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to MP e-Seva portal...', 'success')">
+                        <div class="icon-box" style="color: #ea580c; background: rgba(234,88,12,0.1);"><i class="fas fa-university"></i></div>
+                        <h3 class="service-title">MP e-Seva</h3>
+                        <a href="https://eseva.mp.gov.in/cms/" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">Apply online for certificates, welfare, and department schemes.</p>
+                        </a>
+                    </div>
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to Samagra ID portal...', 'success')">
+                        <div class="icon-box" style="color: #0f766e; background: rgba(15,118,110,0.1);"><i class="fas fa-id-card-clip"></i></div>
+                        <h3 class="service-title">Samagra Portal</h3>
+                        <a href="https://samagra.gov.in/" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">Verify family IDs, update e-KYC profiles, and link mobile/Aadhaar.</p>
+                        </a>
+                    </div>
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to MP Online portal...', 'success')">
+                        <div class="icon-box" style="color: #2563eb; background: rgba(37,99,235,0.1);"><i class="fas fa-store"></i></div>
+                        <h3 class="service-title">MP Online</h3>
+                        <a href="https://mponline.gov.in/portal" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">Online forms submission, exam fee payments, utility counters.</p>
+                        </a>
+                    </div>
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to MP e-District portal...', 'success')">
+                        <div class="icon-box" style="color: #d97706; background: rgba(217,119,6,0.1);"><i class="fas fa-landmark"></i></div>
+                        <h3 class="service-title">MP e-District</h3>
+                        <a href="https://mpedistrict.gov.in/MPL/index.aspx" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">Official revenue, court cases updates, citizen service charters.</p>
+                        </a>
+                    </div>
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to Parivahan portal...', 'success')">
+                        <div class="icon-box" style="color: #dc2626; background: rgba(220,38,38,0.1);"><i class="fas fa-car-side"></i></div>
+                        <h3 class="service-title">Parivahan Services</h3>
+                        <a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">Register vehicles, apply for learner or driving licenses.</p>
+                        </a>
+                    </div>
+                    <div class="glass-panel service-icon-card" onclick="showToast('Redirecting to MP Tenders portal...', 'success')">
+                        <div class="icon-box" style="color: #65a30d; background: rgba(101,163,13,0.1);"><i class="fas fa-gavel"></i></div>
+                        <h3 class="service-title">MP Tenders</h3>
+                        <a href="https://mptenders.gov.in/nicgep/app" target="_blank" rel="noopener noreferrer">
+                            <p class="service-desc">E-procurement system, bid postings, and vendor registration.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW J: HELP CENTER -->
+        <div id="view-help" class="page-view">
+            <div class="container">
+                <h2 class="section-title">Help & Support Center</h2>
+                <div class="help-grid">
+                    <div class="glass-panel" style="padding:32px;">
+                        <h3 style="font-size:18px; margin-bottom:20px;">Frequently Asked Questions</h3>
+                        <div class="faq-accordion">
+                            <div class="faq-item glass-panel">
+                                <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                    How do I update my Samagra ID? <i class="fas fa-chevron-down faq-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    To update your Samagra ID detail, visit samagra.gov.in and click on "e-KYC". Verify with your Aadhaar and OTP. Details will update automatically based on Aadhaar.
+                                </div>
+                            </div>
+                            <div class="faq-item glass-panel">
+                                <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                    How long does a Domicile Certificate take to process? <i class="fas fa-chevron-down faq-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    Normally, the SDM or local Tahsildar office processes and issues verified Domicile certificates within 10-15 business days of online submission.
+                                </div>
+                            </div>
+                            <div class="faq-item glass-panel">
+                                <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                                    Is there a fee for PM Kisan Kalyan Yojana? <i class="fas fa-chevron-down faq-icon"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    No, registration for the Prime Minister Kisan and Chief Minister Kisan schemes is completely free of charge.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Contacts panel -->
+                    <aside class="homepage-sidebar">
+                        <div class="glass-panel sidebar-widget">
+                            <h3 style="font-size:18px; font-weight:700; margin-bottom:16px;">Direct Channels</h3>
+                            <div style="display:flex; flex-direction:column; gap:16px;">
+                                <a href="#" class="btn-primary" style="background:#25d366; box-shadow:none;" onclick="showToast('Initiating secure WhatsApp chatbot channel...', 'info')">
+                                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                                </a>
+                                <a href="#" class="btn-primary" style="background:#0F4C81; box-shadow:none;" onclick="showToast('Calling toll-free citizen helpline: 181', 'info')">
+                                    <i class="fas fa-phone-alt"></i> Call Helpline 181 (Toll-Free)
+                                </a>
+                                <a href="#" class="btn-primary" style="background:#3b82f6; box-shadow:none;" onclick="window.location.hash = '#feedback'">
+                                    <i class="fas fa-file-signature"></i> Register Complaint
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW K: FEEDBACK PAGE -->
+        <div id="view-feedback" class="page-view">
+            <div class="container" style="max-width: 600px;">
+                <div class="glass-panel" style="padding: 40px;">
+                    <h2 style="font-size:22px; font-weight:700; margin-bottom:12px; text-align:center;">Citizen Feedback Form</h2>
+                    <p style="text-align:center; font-size:13px; color:var(--text-secondary); margin-bottom:32px;">Help us build a better e-governance platform. Rate your experience below.</p>
+
+                    <form id="feedback-form-element" onsubmit="event.preventDefault(); showToast('Thank you! Your feedback has been registered.', 'success'); window.location.hash = '#home';">
+                        <div class="form-group">
+                            <label class="form-label" for="feed-name">Full Name</label>
+                            <input type="text" id="feed-name" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="feed-comments">Comments / Suggestions</label>
+                            <textarea id="feed-comments" class="form-input" style="height:120px; resize:none;" placeholder="Your suggestions..." required></textarea>
+                        </div>
+                        <div class="form-group" style="text-align:center;">
+                            <label class="form-label" style="display:block; margin-bottom:12px;">Rate User Experience</label>
+                            <div style="font-size:24px; color:#eab308; display:flex; justify-content:center; gap:12px;">
+                                <i class="far fa-star" onclick="this.className='fas fa-star'; showToast('Rated 5 Stars!', 'success')" style="cursor:pointer;"></i>
+                                <i class="far fa-star" onclick="this.className='fas fa-star'" style="cursor:pointer;"></i>
+                                <i class="far fa-star" onclick="this.className='fas fa-star'" style="cursor:pointer;"></i>
+                                <i class="far fa-star" onclick="this.className='fas fa-star'" style="cursor:pointer;"></i>
+                                <i class="far fa-star" onclick="this.className='fas fa-star'" style="cursor:pointer;"></i>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW L: DYNAMIC PROFILE & SETTINGS -->
+        <div id="view-profile" class="page-view">
+            <div class="container" style="max-width: 600px;">
+                <div class="glass-panel" style="padding: 40px; text-align: center;">
+                    <div style="width:100px; height:100px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:48px; margin:0 auto 20px;"><i class="fas fa-user-shield"></i></div>
+                    <h2 id="profile-name-disp" style="font-size:24px; font-weight:700;">Citizen Profile</h2>
+                    <span class="user-profile-role" id="profile-role-disp" style="margin-bottom:20px;">CITIZEN</span>
+                    
+                    <div style="text-align:left; border-top:1px solid var(--border-color); padding-top:20px; display:flex; flex-direction:column; gap:16px;">
+                        <div>
+                            <span class="form-label">Email Account</span>
+                            <div id="profile-email-disp" style="font-weight:600; font-size:15px; color:var(--text-primary);">user@domain.com</div>
+                        </div>
+                        <div>
+                            <span class="form-label">Identity Verification State</span>
+                            <div style="font-weight:600; font-size:15px; color:#16a34a;"><i class="fas fa-check-double"></i> e-KYC verified via Samagra</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-settings" class="page-view">
+            <div class="container" style="max-width: 600px;">
+                <div class="glass-panel" style="padding:40px;">
+                    <h2 style="font-size:20px; font-weight:700; margin-bottom:24px;"><i class="fas fa-cog"></i> Portal Preferences</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Notification Alerts</label>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:14px;">
+                            <input type="checkbox" checked> Receive SMS status updates
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Language Preference</label>
+                        <select class="form-input" style="height:48px;" aria-label="Select Language Preference">
+                            <option>English</option>
+                            <option>Hindi (हिंदी)</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="showToast('Preferences updated.', 'success')">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW M: 404 PAGE -->
+        <div id="view-404" class="page-view">
+            <div class="container" style="text-align: center; padding: 60px 0;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 64px; color: var(--secondary); margin-bottom: 24px;"></i>
+                <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 12px;">404 - Page Not Found</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 32px;">The government service or directory you are looking for has migrated or is offline.</p>
+                <a href="#home" class="btn-primary"><i class="fas fa-home"></i> Back to Home Gateway</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 4. Global Toast Notifications Container -->
+    <div id="toast-notifications-wrapper" class="toast-container" aria-live="polite"></div>
+
+    <!-- 5. Floating Persistent AI Chatbot Widget -->
+    <div id="ai-chat-widget">
+        <!-- Floating bubble trigger -->
+        <div class="ai-chat-bubble" id="ai-bubble" role="button" aria-label="Ask AI Assistant" title="Open AI Assistant Chatbot">
+            <i class="fas fa-robot"></i>
+        </div>
+
+        <!-- Persistent Chat Windows -->
+        <div class="glass-panel ai-chat-window" id="ai-chat-window" aria-label="AI Chat Window">
+            <div class="ai-chat-header">
+                <div class="ai-header-info">
+                    <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h3 style="font-size:14px; font-weight:700;">MP Digital Sevak AI</h3>
+                        <span style="font-size:11px; opacity:0.8; display:flex; align-items:center; gap:4px;">
+                            <span style="width:6px; height:6px; background:#4ade80; border-radius:50%;"></span> Online Support
+                        </span>
+                    </div>
+                </div>
+                <div class="ai-chat-close" id="ai-close-chat" role="button" aria-label="Close Chat"><i class="fas fa-times"></i></div>
+            </div>
+
+            <!-- Scrollable chat logs -->
+            <div class="ai-chat-messages" id="ai-chat-messages-box">
+                <!-- Generated dynamically via ai.js -->
+            </div>
+
+            <!-- Suggested queries quickchips -->
+            <div class="ai-quick-prompts">
+                <div class="quick-prompt-chip">About Samagra ID</div>
+                <div class="quick-prompt-chip">Scholarships Portal</div>
+                <div class="quick-prompt-chip">Ladli Behna Scheme</div>
+            </div>
+
+            <!-- Typing panel -->
+            <div class="ai-chat-input-bar">
+                <input type="text" class="ai-input-field" id="ai-input-text" placeholder="Type a message..." aria-label="Type message to AI">
+                <button class="ai-voice-input-btn" id="ai-voice-input-btn" title="Speak Query"><i class="fas fa-microphone"></i></button>
+                <button class="ai-send-btn" id="ai-send-message" title="Send Message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Portal Footer -->
+    <footer class="portal-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Portal description -->
+                <div>
+                    <h3 class="footer-heading">MP Citizen Portal 2.0</h3>
+                    <p class="footer-desc">The official digital super gateway for every resident of Madhya Pradesh. Connect to citizen services, welfare schemes, transport systems, and digital locks securely.</p>
+                </div>
+                <!-- Links Column 1 -->
+                <div>
+                    <h3 class="footer-heading">Emergency Hotlines</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showToast('Calling Police emergency...', 'info')">Police Help: 100</a></li>
+                        <li><a href="#" onclick="showToast('Calling Ambulance emergency...', 'info')">Ambulance: 108</a></li>
+                        <li><a href="#" onclick="showToast('Calling Women Helpline...', 'info')">Women Helpline: 1091</a></li>
+                        <li><a href="#" onclick="showToast('Calling Citizen Helpline...', 'info')">CM Helpline: 181</a></li>
+                    </ul>
+                </div>
+                <!-- Links Column 2 -->
+                <div>
+                    <h3 class="footer-heading">Welfare Portals</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showToast('Redirecting to State Portal...', 'info')">Madhya Pradesh State Portal</a></li>
+                        <li><a href="#" onclick="showToast('Redirecting to e-District...', 'info')">MP e-District Gateway</a></li>
+                        <li><a href="#" onclick="showToast('Redirecting to MP Online...', 'info')">MP Online Services</a></li>
+                        <li><a href="#" onclick="showToast('Redirecting to Samagra Portal...', 'info')">Samagra ID Center</a></li>
+                    </ul>
+                </div>
+                <!-- Mobile app download badges -->
+                <div>
+                    <h3 class="footer-heading">Download Mobile App</h3>
+                    <p class="footer-desc">Access government service dashboards on the go. Available for iOS and Android.</p>
+                    <div class="footer-app-badges">
+                        <button class="app-badge-btn" onclick="showToast('Downloading App from Android Play Store...', 'success')">
+                            <i class="fab fa-android"></i> Play Store
+                        </button>
+                        <button class="app-badge-btn" onclick="showToast('Downloading App from iOS App Store...', 'success')">
+                            <i class="fab fa-apple"></i> App Store
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom panel -->
+            <div class="footer-bottom">
+                <span data-translate="footerCopyright">© 2026 Government of Madhya Pradesh. Designed for Digital India.</span>
+                <div class="social-icons-row">
+                    <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/ai.js"></script>
+</body>
+</html>
